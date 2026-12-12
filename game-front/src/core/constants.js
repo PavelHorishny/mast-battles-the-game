@@ -107,6 +107,7 @@ export const LAND = [
 
 export const testShip = new Unit({
     id: 'testShip',
+    player: true,
     type: 'brig',
     x:10,
     y:16,
