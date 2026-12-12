@@ -10,7 +10,14 @@ export class UnitRenderer {
     }
 
     addUnit(unit) {
-        const alias = unit.player ? unit.type : '_' + unit.type;
+        let alias = unit.type;
+        if(unit.neutral){
+            alias = '__'+unit.type;
+        }else if(!unit.player){
+            alias = '_' + unit.type;
+        }
+
+
         const sprite = new ShipSprite(
             Texture.from(alias),
             unit.x,

@@ -12,17 +12,18 @@ export function collectPlacedUnits(state) {
     const placed = [];
     const fleets = state.fleets ?? {};
 
-    for (const player of ['FIRST', 'SECOND']) {
-        const units = fleets[player] ?? [];
+    for (const owner of ['FIRST', 'SECOND', 'NEUTRAL']) {
+        const units = fleets[owner] ?? [];
         for (const unit of units) {
             if (!unit.coordinates) continue;
             placed.push({
                 id: unit.id,
-                player: player === 'FIRST',
+                player: owner === 'FIRST',
+                neutral: owner === 'NEUTRAL',
                 type: toSpriteKey(unit.type),
                 x: unit.coordinates.axisX,
                 y: unit.coordinates.axisY,
-                direction: 0,
+                direction: unit.direction ?? 0,
             });
         }
     }
