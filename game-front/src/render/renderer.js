@@ -10,6 +10,7 @@ import {RouteHighlight} from "@/render/RouteHighlight";
 import {ROUTE} from "@/core/constants";
 import {collectPlacedUnits} from "@/core/unitMapper";
 import {buildAssetList} from "@/core/assets";
+import {setState} from "@/core/store";
 
 export async function initRenderer() {
 const app = new Application();
@@ -60,11 +61,13 @@ unitRenderer.setClickHandler((unit)=>{
     selection.select(unit);
     highlight.show(unit.x, unit.y);
     routeHighlight.show(ROUTE);
+    setState({selectedUnitId: unit.id});
 });
 mapRenderer.setTileClickHandler(()=>{
     selection.clear();
     highlight.hide();
     routeHighlight.hide();
+    setState({selectedUnitId: null});
 });
 
 app.stage.addChild(mapRenderer.container);
