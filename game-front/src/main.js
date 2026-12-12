@@ -31,11 +31,15 @@ if (isMenuWindow) {
         // Callback на получение сообщения
         (data) => {
             try {
-                const mapData = JSON.parse(data);
-                if (Array.isArray(mapData)) { // Если это массив, значит пришла карта
-                    console.log('Карта распарсена. Отправляем в Electron!');
-                    // Вызов не будет подчеркиваться красным, если preload.js обновлен
-                    window.electronAPI.startGameWithMap(mapData);
+                const state = JSON.parse(data);
+                if (state && state.map) { // Если есть карта, значит пришло состояние игры
+                    state.map.forEach((row,y)=>{
+                        row.forEach((cell,x)=>{
+                            console.log(x,y,cell.surfaceType)
+                        })
+                    })
+                    console.log('Состояние распарсено. Отправляем в Electron!');
+                    window.api.startGameWithMap(state);
                 }
             } catch (e) {
                 console.log('Получен текст:', data);
@@ -56,7 +60,7 @@ if (isMenuWindow) {
     });
 
     if (quitBtn) {
-        quitBtn.addEventListener('click', () => window.electronAPI.quit());
+        quitBtn.addEventListener('click', () => window.api.quit());
     }
 }
 
@@ -64,37 +68,36 @@ if (isMenuWindow) {
 // ЛОГИКА ТОЛЬКО ДЛЯ ОКНА ИГРЫ
 // ==========================================
 let rendererHandle = null;
-let pendingMatrix = null;
+let pendingState = null;
 if (isGameWindow) {
     initRenderer().then(handle => {
         rendererHandle = handle;
-        if(pendingMatrix) renderGameMap(pendingMatrix);
+        if(pendingState) renderGameState(pendingState);
     });
     initWindRose();
     const restartBtn = document.getElementById('restart');
 
     if (restartBtn) {
-        restartBtn.addEventListener('click', () => window.electronAPI.restart());
+        restartBtn.addEventListener('click', () => window.api.restart());
     }
 
-    // Слушаем Электрон. Сработает только тогда, когда Электрон перешлет карту
-    if (window.electronAPI && window.electronAPI.onInitMap) {
-        window.electronAPI.onInitMap((mapData) => {
-            console.log('Окно игры: Карта получена! Начинаем рендер.');
-            renderGameMap(mapData);
+    // Слушаем Электрон. Сработает только тогда, когда Электрон перешлет state
+    if (window.api && window.api.onInitMap) {
+        window.api.onInitMap((state) => {
+            console.log('Окно игры: состояние получено! Начинаем рендер.');
+            renderGameState(state);
         });
     }
 }
 
 // Функция рендера
-function renderGameMap(matrix) {
-    if (!matrix || matrix.length === 0) return;
-    console.log(`Рендерим матрицу: Y=${matrix.length}, X=${matrix[0].length}`);
+function renderGameState(state) {
+    if (!state || !state.map || state.map.length === 0) return;
+    console.log(`Рендерим состояние: Y=${state.map.length}, X=${state.map[0].length}`);
     if(!rendererHandle){
         console.warn("renderer not ready");
-        pendingMatrix = matrix;
+        pendingState = state;
         return;
     }
-    rendererHandle.updateMap(matrix);
-    // Здесь твой код отрисовки...
+    rendererHandle.updateState(state);
 }

@@ -1,6 +1,6 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
-contextBridge.exposeInMainWorld('electronAPI', {
+contextBridge.exposeInMainWorld('api', {
     start: () => ipcRenderer.send('start'),
     startGameWithMap: (mapData) => ipcRenderer.send('start-game-with-map', mapData),
     quit: () => ipcRenderer.send('quit'),

@@ -43,7 +43,15 @@ export class GameMap {
         for (let y = 0; y < this.height; y++) {
             for (let x = 0; x < this.width; x++) {
                 const cell = matrix[y][x];
-                const type = cell.surfaceType === 'LAND' ? TileType.LAND : TileType.WATER;
+                const rawType = cell.surfaceType.includes('.')
+                    ? cell.surfaceType.split('.').pop()
+                    : cell.surfaceType;
+                const typeMap = {
+                    LAND: TileType.LAND,
+                    PORT: TileType.PORT,
+                    WATER: TileType.WATER,
+                };
+                const type = typeMap[rawType]??TileType.WATER;
                 this.tiles.push(new Tile(x,y,type));
             }
         }

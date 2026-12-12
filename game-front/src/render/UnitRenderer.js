@@ -70,6 +70,10 @@ export class UnitRenderer {
     setClickHandler(fn){
         this.onUnitClicked = fn;
     }
+    clear() {
+        this.container.removeChildren();
+        this.units = [];
+    }
     update() {
         for(const u of this.units) {
             u.sprite.setTilePosition(u.unit.x, u.unit.y, this.tileSize);

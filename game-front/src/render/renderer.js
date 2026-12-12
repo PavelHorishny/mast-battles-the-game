@@ -9,6 +9,7 @@ import {TileHighlight} from "@/render/TileHighlight";
 import {RouteHighlight} from "@/render/RouteHighlight";
 import {ROUTE} from "@/core/constants";
 import {NetworkClient} from "@/core/NetworkClient";
+import {collectPlacedUnits} from "@/core/unitMapper";
 
 export async function initRenderer() {
 const app = new Application();
@@ -127,9 +128,12 @@ document.getElementById('Grid')?.addEventListener('click', () => {
 });
 
     return{
-        updateMap(matrix){
-            map.loadFromMatrix(matrix);
+        updateState(state){
+            map.loadFromMatrix(state.map);
             mapRenderer.setMap(map);
+
+            unitRenderer.clear();
+            collectPlacedUnits(state).forEach(unit => unitRenderer.addUnit(unit));
         }
     }
 }
