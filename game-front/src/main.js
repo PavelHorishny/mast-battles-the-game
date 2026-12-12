@@ -2,6 +2,7 @@ import {initRenderer} from '@/render/renderer.js';
 import {initWindRose} from '@/render/windrose';
 
 import { NetworkClient } from './core/NetworkClient.js';
+import {mockState} from "@/mock/mockState";
 
 // Строго определяем, в каком окне мы находимся
 const isMenuWindow = document.getElementById('start') !== null;
@@ -52,7 +53,7 @@ if (isMenuWindow) {
 
     startBtn.addEventListener('click', () => {
         if(startBtn.innerText === 'Start (offline)') {
-            window.api.start();
+            window.api.startGameWithMap(mockState);
             return;
         }
         startBtn.disabled = true;

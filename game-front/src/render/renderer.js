@@ -3,7 +3,7 @@ import {MapRenderer} from "./MapRenderer";
 import {GameMap} from "@/core/gameMap";
 import { GridRenderer } from "@/render/GridRenderer";
 import {UnitRenderer} from "@/render/UnitRenderer";
-import {testAnchor, testPort, testShip} from "@/core/constants";
+import {testAnchor} from "@/core/constants";
 import {SelectionManager} from "@/core/SelectionManager";
 import {TileHighlight} from "@/render/TileHighlight";
 import {RouteHighlight} from "@/render/RouteHighlight";
@@ -51,12 +51,7 @@ grid.x = mapRenderer.container.x;
 grid.y = mapRenderer.container.y;
 grid.visible = false;
 
-unitRenderer.addUnit(testShip);
 unitRenderer.addUnit(testAnchor);
-testPort.forEach((unit)=>{
-    unitRenderer.addUnit(unit);
-})
-
 
 highlightLayer.addChild(highlight);
 routeLayer.addChild(routeHighlight.container);
