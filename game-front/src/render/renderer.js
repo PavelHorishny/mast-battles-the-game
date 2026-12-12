@@ -53,8 +53,6 @@ grid.visible = false;
 
 unitRenderer.addUnit(testAnchor);
 
-
-
 highlightLayer.addChild(highlight);
 routeLayer.addChild(routeHighlight.container);
 
