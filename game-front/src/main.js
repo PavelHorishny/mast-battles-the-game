@@ -44,8 +44,7 @@ if (isMenuWindow) {
         },
         // Callback на отключение
         () => {
-/*            startBtn.disabled = true;
-            startBtn.innerText = 'Disconnected';*/
+
             startBtn.disabled = false;
             startBtn.innerText = 'Start (offline)';
         }
