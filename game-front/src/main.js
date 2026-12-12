@@ -1,6 +1,4 @@
-import {initMenu} from '@/ui/menu.js';
 import {initRenderer} from '@/render/renderer.js';
-//import '@/ui/buttons';
 import {initWindRose} from '@/render/windrose';
 
 import { NetworkClient } from './core/NetworkClient.js';
@@ -13,7 +11,6 @@ const isGameWindow = document.getElementById('restart') !== null;
 // ЛОГИКА ТОЛЬКО ДЛЯ ГЛАВНОГО МЕНЮ
 // ==========================================
 if (isMenuWindow) {
-    initMenu();
     const startBtn = document.getElementById('start');
     const quitBtn = document.getElementById('quit');
     const client = new NetworkClient();
@@ -47,12 +44,17 @@ if (isMenuWindow) {
         },
         // Callback на отключение
         () => {
-            startBtn.disabled = true;
-            startBtn.innerText = 'Disconnected';
+
+            startBtn.disabled = false;
+            startBtn.innerText = 'Start (offline)';
         }
     );
 
     startBtn.addEventListener('click', () => {
+        if(startBtn.innerText === 'Start (offline)') {
+            window.api.start();
+            return;
+        }
         startBtn.disabled = true;
         startBtn.innerText = 'Generating...';
         // Отправляем команду в бэкенд (Engine.java)
