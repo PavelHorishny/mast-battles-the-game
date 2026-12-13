@@ -44,7 +44,6 @@ export class WindRoseCompass extends Container {
         this.maskContainer.addChild(this.petalMask);
         this.addChild(this.maskContainer);
 
-
         this.highlight.mask = this.maskContainer;
         this.highlight.visible = false;
     }

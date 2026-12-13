@@ -12,3 +12,5 @@ export function randomWind() {
         strength: randomItem(STRENGTHS)
     };
 }
+
+// TODO: потом ветер будет присылать сервер
