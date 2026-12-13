@@ -3,14 +3,16 @@ import {MapRenderer} from "./MapRenderer";
 import {GameMap} from "@/core/gameMap";
 import { GridRenderer } from "@/render/GridRenderer";
 import {UnitRenderer} from "@/render/UnitRenderer";
-import {testAnchor} from "@/core/constants";
 import {SelectionManager} from "@/core/SelectionManager";
 import {TileHighlight} from "@/render/TileHighlight";
 import {RouteHighlight} from "@/render/RouteHighlight";
-import {ROUTE} from "@/core/constants";
 import {collectPlacedUnits} from "@/core/unitMapper";
 import {buildAssetList} from "@/core/assets";
-import {setState} from "@/core/store";
+import {getState, setState, subscribe} from "@/core/store";
+import {findUnit, isOwnShip} from "@/core/gameQueries";
+import {findPath} from "@/core/pathfinding";
+import {requestReachableTiles} from "@/core/gameApi";
+import {MoveMarker} from "@/render/MoveMarker";
 
 export async function initRenderer() {
 const app = new Application();
@@ -45,29 +47,51 @@ const grid = new GridRenderer(cols,rows, tileSize);
 const unitRenderer = new UnitRenderer(tileSize);
 const highlightLayer = new Container();
 const routeLayer = new Container();
-const routeHighlight = new RouteHighlight(tileSize);
+const reachableHighlight = new RouteHighlight(tileSize, 0x9fd0ee,0.35);
+const routeHighlight = new RouteHighlight(tileSize,0x0B2C3D);
+const marker = new MoveMarker(tileSize);
 const selection = new SelectionManager();
 const highlight = new TileHighlight(tileSize);
 grid.x = mapRenderer.container.x;
 grid.y = mapRenderer.container.y;
 grid.visible = false;
 
-unitRenderer.addUnit(testAnchor);
-
 highlightLayer.addChild(highlight);
+routeLayer.addChild(reachableHighlight.container);
 routeLayer.addChild(routeHighlight.container);
+routeLayer.addChild(marker);
 
 unitRenderer.setClickHandler((unit)=>{
     selection.select(unit);
     highlight.show(unit.x, unit.y);
-    routeHighlight.show(ROUTE);
-    setState({selectedUnitId: unit.id,showHelp: false});
+    setState({selectedUnitId: unit.id,showHelp: false, reachableTiles: [], moveTarget: null,movePath: []});
+
+    if(isOwnShip(getState().game, unit.id)) {
+        requestReachableTiles(unit.id);
+    }
 });
-mapRenderer.setTileClickHandler(()=>{
-    selection.clear();
+
+mapRenderer.setTileClickHandler((tile)=>{
+    const state = getState();
+    const isReachable = state.reachableTiles.some(t=> t.x === tile.x && t.y === tile.y);
+
+    if(!isReachable) {
+        const ship = findUnit(state.game, state.selectedUnitId).unit;
+        const path = findPath(ship.coordinates.axisX,ship.coordinates.axisY, tile.x, tile.y,state.reachableTiles);
+        setState({moveTarget: {x:tile.x, y:tile.y},movePath: path});
+        return;
+    }
+
+    if(state.moveTarget) {
+        setState({moveTarget: null, movePath: []});
+        return;
+    }
+
+    setState({selectedUnitId: null, showHelp: false, reachableTiles: [], moveTarget: null, movePath: []});
+/*    selection.clear();
     highlight.hide();
     routeHighlight.hide();
-    setState({selectedUnitId: null, showHelp: false});
+    setState({selectedUnitId: null, showHelp: false});*/
 });
 
 app.stage.addChild(mapRenderer.container);
@@ -86,6 +110,22 @@ document.getElementById('Grid')?.addEventListener('click', () => {
     /*network.send("start","start");*/
     grid.visible = !grid.visible;
 });
+
+    subscribe((state) => {
+        if (!state.selectedUnitId) {
+            selection.clear();
+            highlight.hide();
+        }
+
+        reachableHighlight.show(state.reachableTiles);
+        routeHighlight.show(state.movePath);
+
+        if (state.moveTarget) {
+            marker.show(state.moveTarget.x, state.moveTarget.y);
+        } else {
+            marker.hide();
+        }
+    });
 
     return{
         updateState(state){

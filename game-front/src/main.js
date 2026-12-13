@@ -101,7 +101,7 @@ if (isGameWindow) {
 // Функция рендера
 function renderGameState(state) {
     if (!state || !state.map || state.map.length === 0) return;
-    setState({game: state, selectedUnitId: null, showHelp: false});
+    setState({game: state, selectedUnitId: null, showHelp: false, reachableTiles: [], moveTarget: null, movePath: []});
     console.log(`Рендерим состояние: Y=${state.map.length}, X=${state.map[0].length}`);
     if(!rendererHandle){
         console.warn("renderer not ready");

@@ -1,7 +1,10 @@
 let state = {
     game: null,
     selectedUnitId: null,
-    showHelp: false
+    showHelp: false,
+    reachableTiles: [],
+    moveTarget: null,
+    movePath: []
 };
 
 const listeners = [];

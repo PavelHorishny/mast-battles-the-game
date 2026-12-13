@@ -56,10 +56,4 @@ export class GameMap {
             }
         }
     }
-    getTile(x, y) {
-        if (x < 0 || y < 0 || x >= this.width || y >= this.height) {
-            return null;
-        }
-        return this.tiles[y * this.width + x];
-    }
 }
