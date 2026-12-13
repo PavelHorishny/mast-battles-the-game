@@ -11,9 +11,10 @@ import {buildAssetList} from "@/core/assets";
 import {getState, setState, subscribe} from "@/core/store";
 import {findUnit, isOwnShip} from "@/core/gameQueries";
 import {findPath} from "@/core/pathfinding";
-import {requestReachableTiles} from "@/core/gameApi";
+import {requestReachableTiles, sendMove} from "@/core/gameApi";
 import {MoveMarker} from "@/render/MoveMarker";
 import {directionTo} from "@/core/direction";
+import {UnitMover} from "@/render/UnitMover";
 
 export async function initRenderer() {
 const app = new Application();
@@ -51,6 +52,7 @@ const routeLayer = new Container();
 const reachableHighlight = new RouteHighlight(tileSize, 0x9fd0ee,0.35);
 const routeHighlight = new RouteHighlight(tileSize,0x0B2C3D);
 const marker = new MoveMarker(tileSize);
+const mover = new UnitMover(app.ticker, tileSize);
 const selection = new SelectionManager();
 const highlight = new TileHighlight(tileSize);
 grid.x = mapRenderer.container.x;
@@ -63,6 +65,7 @@ routeLayer.addChild(routeHighlight.container);
 routeLayer.addChild(marker);
 
 unitRenderer.setClickHandler((unit)=>{
+    if (getState().isMoving) return;
     selection.select(unit);
     highlight.show(unit.x, unit.y);
     setState({selectedUnitId: unit.id,showHelp: false, reachableTiles: [], moveTarget: null,movePath: []});
@@ -73,6 +76,7 @@ unitRenderer.setClickHandler((unit)=>{
 });
 
 mapRenderer.setTileClickHandler((tile)=>{
+    if(getState().isMoving) return;
     const state = getState();
     const isReachable = state.reachableTiles.some(t=> t.x === tile.x && t.y === tile.y);
 
@@ -101,6 +105,25 @@ app.ticker.add(() => {
     unitRenderer.update();
 });
 */
+    marker.on('pointerdown', () => {
+        const state = getState();
+        if (!state.moveTarget || state.isMoving) return;
+
+        const ship = findUnit(state.game, state.selectedUnitId).unit;
+        const sprite = unitRenderer.getSprite(state.selectedUnitId);
+        const start = { x: ship.coordinates.axisX, y: ship.coordinates.axisY };
+
+        // запоминаем, пока стейт не поменялся
+        const unitId = state.selectedUnitId;
+        const target = state.moveTarget;
+
+        highlight.hide();                                  // рамка осталась бы на старой клетке
+        setState({ isMoving: true, reachableTiles: [] });  // путь и якорь пока видны
+
+        mover.move(sprite, start, state.movePath, (lastDirection) => {
+            sendMove(unitId, target.x, target.y, lastDirection);
+        });
+    });
 
 app.stage.addChild(grid);
 
@@ -108,8 +131,16 @@ document.getElementById('Grid')?.addEventListener('click', () => {
     /*network.send("start","start");*/
     grid.visible = !grid.visible;
 });
+let lastGame = null;
 
     subscribe((state) => {
+
+        if(state.game && state.game !== lastGame){
+            unitRenderer.clear();
+            collectPlacedUnits(state.game).forEach(unit => unitRenderer.addUnit(unit));
+            lastGame = state.game;
+        }
+
         if (!state.selectedUnitId) {
             selection.clear();
             highlight.hide();
@@ -137,9 +168,6 @@ document.getElementById('Grid')?.addEventListener('click', () => {
         updateState(state){
             map.loadFromMatrix(state.map);
             mapRenderer.setMap(map);
-
-            unitRenderer.clear();
-            collectPlacedUnits(state).forEach(unit => unitRenderer.addUnit(unit));
         }
     }
 }

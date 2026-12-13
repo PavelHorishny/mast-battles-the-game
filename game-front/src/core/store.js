@@ -4,7 +4,8 @@ let state = {
     showHelp: false,
     reachableTiles: [],
     moveTarget: null,
-    movePath: []
+    movePath: [],
+    isMoving: false
 };
 
 const listeners = [];

@@ -65,4 +65,9 @@ export class UnitRenderer {
             entry.sprite.setDirection(entry.unit.direction ?? 0);
         }
     }
+
+    getSprite(unitId) {
+        const entry = this.units.find(u => u.unit.id === unitId);
+        return entry ? entry.sprite : null;
+    }
 }

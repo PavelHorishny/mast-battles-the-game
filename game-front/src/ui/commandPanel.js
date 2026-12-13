@@ -47,7 +47,7 @@ export function initCommandPanel() {
         const enabled = isOwnShip(state.game, state.selectedUnitId);
         repairBtn.disabled = !enabled;
         anchorBtn.disabled = !enabled;
-        endBtn.disabled = !state.game;   // пока игры нет, ход закончить нельзя
+        endBtn.disabled = !state.game || state.isMoving;   // пока игры нет, ход закончить нельзя
     }
 
     render(getState());
