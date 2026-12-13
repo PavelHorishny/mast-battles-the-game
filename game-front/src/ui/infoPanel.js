@@ -1,4 +1,4 @@
-import {getState, subscribe} from "@/core/store";
+import {getState, setState, subscribe} from "@/core/store";
 
 const TYPE_NAMES = {
     THREE_DECKER_SHIP_OF_LINE: 'Трёхпалубный линейный корабль',
@@ -18,6 +18,24 @@ const TYPE_NAMES = {
     SECOND_LINE_FORT: 'Форт второй линии'
 };
 
+const TYPE_HELP = {
+    BRIG: {
+        text: 'Небольшой двухмачтовый корабль. Слаб в бою, но быстрый: дозор, разведка, набеги.',
+        prototype: 'бриг «Меркурий» (1820)',
+        image: '/prototypes/brig.jpg'
+    },
+    FRIGATE: {
+        text: 'Быстрый корабль с одной закрытой орудийной палубой. Разведка и охрана конвоев.',
+        prototype: 'USS Constitution (1797)',
+        image: '/prototypes/frigate.jpg'
+    },
+    THREE_DECKER_SHIP_OF_LINE: {
+        text: 'Самый мощный корабль эпохи парусов: три орудийные палубы. Медленный, но его залп решает бой.',
+        prototype: 'HMS Victory (1765)',
+        image: '/prototypes/three_decker.jpg'
+    }
+};
+//todo fulfill info for all vessels
 const OWNER_NAMES = {
     FIRST: 'Первый игрок',
     SECOND: 'Второй игрок',
@@ -66,11 +84,18 @@ function renderUnit(unit, owner, game) {
         <div class="info-row">Выстрелов за ход: ${unit.shots}</div>
         <div class="info-row">Дальность огня: ${unit.fire_range}</div>
         ${moveRow}
+        <div class="info-hint">Нажмите на панель — справка</div>
     `;
 }
 
 export function initInfoPanel() {
     const area = document.getElementById('Info-area');
+
+    area.addEventListener('click', ()=>{
+        const state = getState();
+        if(!state.selectedUnitId) return;
+        setState({showHelp: !state.showHelp});
+    });
 
     function render (state) {
         const game = state.game;
@@ -87,10 +112,35 @@ export function initInfoPanel() {
 
         if(found){
             area.innerHTML = renderUnit(found.unit, found.owner, game);
+            if(state.showHelp){
+                area.innerHTML = renderHelp(found.unit);
+            }else {
+                area.innerHTML = renderUnit(found.unit, found.owner, game);
+            }
         } else {
             area.innerHTML = renderDay(game);
         }
     }
     render(getState());
     subscribe(render);
+}
+
+function renderHelp(unit) {
+    const help = TYPE_HELP[unit.type];
+
+    if (!help) {
+        return `
+            <div class="info-title">${TYPE_NAMES[unit.type] ?? unit.type}</div>
+            <div class="info-row">Справка пока не написана.</div>
+            <div class="info-hint">Нажмите, чтобы вернуться</div>
+        `;
+    }
+
+    return `
+        <div class="info-title">${TYPE_NAMES[unit.type]}</div>
+        <img class="info-image" src="${help.image}" alt="${help.prototype}">
+        <div class="info-row"><b>Прототип:</b> ${help.prototype}</div>
+        <div class="info-row">${help.text}</div>
+        <div class="info-hint">Нажмите, чтобы вернуться</div>
+    `;
 }

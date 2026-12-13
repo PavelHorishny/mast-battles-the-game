@@ -1,6 +1,7 @@
 let state = {
     game: null,
-    selectedUnitId: null
+    selectedUnitId: null,
+    showHelp: false
 };
 
 const listeners = [];

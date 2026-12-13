@@ -61,13 +61,13 @@ unitRenderer.setClickHandler((unit)=>{
     selection.select(unit);
     highlight.show(unit.x, unit.y);
     routeHighlight.show(ROUTE);
-    setState({selectedUnitId: unit.id});
+    setState({selectedUnitId: unit.id,showHelp: false});
 });
 mapRenderer.setTileClickHandler(()=>{
     selection.clear();
     highlight.hide();
     routeHighlight.hide();
-    setState({selectedUnitId: null});
+    setState({selectedUnitId: null, showHelp: false});
 });
 
 app.stage.addChild(mapRenderer.container);
