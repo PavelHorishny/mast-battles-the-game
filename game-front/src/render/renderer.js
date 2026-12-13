@@ -75,7 +75,7 @@ mapRenderer.setTileClickHandler((tile)=>{
     const state = getState();
     const isReachable = state.reachableTiles.some(t=> t.x === tile.x && t.y === tile.y);
 
-    if(!isReachable) {
+    if(isReachable) {
         const ship = findUnit(state.game, state.selectedUnitId).unit;
         const path = findPath(ship.coordinates.axisX,ship.coordinates.axisY, tile.x, tile.y,state.reachableTiles);
         setState({moveTarget: {x:tile.x, y:tile.y},movePath: path});
@@ -88,10 +88,7 @@ mapRenderer.setTileClickHandler((tile)=>{
     }
 
     setState({selectedUnitId: null, showHelp: false, reachableTiles: [], moveTarget: null, movePath: []});
-/*    selection.clear();
-    highlight.hide();
-    routeHighlight.hide();
-    setState({selectedUnitId: null, showHelp: false});*/
+
 });
 
 app.stage.addChild(mapRenderer.container);
