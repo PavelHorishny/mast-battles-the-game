@@ -1,5 +1,6 @@
 import {Application, Assets} from 'pixi.js';
 import {WindRoseCompass} from "@/render/WindRoseCompass";
+import {getState, subscribe} from "@/core/store";
 
 const SIZE = 260;
 
@@ -20,5 +21,13 @@ export async function initWindRose() {
     rose.position.set(130, 130);
 
     app.stage.addChild(rose);
-    rose.setWind('W', "storm");
+    function render (state){
+        if(!state.game) {
+            rose.clear();
+            return;
+        }
+        rose.setWind(state.game.wind.direction, state.game.wind.strength);
+    }
+    render(getState());
+    subscribe(render);
 }

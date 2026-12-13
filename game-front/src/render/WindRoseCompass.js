@@ -1,4 +1,4 @@
-import {Container, Sprite,Graphics, RenderTexture} from "pixi.js";
+import {Container, Sprite,Graphics} from "pixi.js";
 
 const DIRECTIONS = {
     N: -90,
@@ -44,11 +44,6 @@ export class WindRoseCompass extends Container {
         this.maskContainer.addChild(this.petalMask);
         this.addChild(this.maskContainer);
 
-        //render texture for final mask
-        this.finalMaskRT = RenderTexture.create({
-            width: size,
-            height: size
-        });
 
         this.highlight.mask = this.maskContainer;
         this.highlight.visible = false;
@@ -62,7 +57,6 @@ export class WindRoseCompass extends Container {
         this.highlight.visible = true;
 
         this._drawPetalMask(angleDeg);
-        //this._updateFinalMask();
     }
 
     clear() {
@@ -71,10 +65,9 @@ export class WindRoseCompass extends Container {
 
     _drawPetalMask(angleDeg) {
         const angle = angleDeg * (Math.PI / 180);
-        const spread = Math.PI / 10; //22.5 degrees
+        const spread = Math.PI / 8; //22.5 degrees
 
         this.petalMask.clear();
-        //this.petalMask.beginFill(0xffffff);
         this.petalMask.moveTo(0,0);
         this.petalMask.lineTo(
             Math.cos(angle - spread) * this.radius,
