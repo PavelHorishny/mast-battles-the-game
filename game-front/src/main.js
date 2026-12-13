@@ -5,6 +5,7 @@ import { NetworkClient } from './core/NetworkClient.js';
 import {mockState} from "@/mock/mockState";
 import {setState} from "@/core/store";
 import {initInfoPanel} from "@/ui/infoPanel";
+import {initCommandPanel} from "@/ui/commandPanel";
 
 // Строго определяем, в каком окне мы находимся
 const isMenuWindow = document.getElementById('start') !== null;
@@ -76,6 +77,7 @@ let rendererHandle = null;
 let pendingState = null;
 if (isGameWindow) {
     initInfoPanel();
+    initCommandPanel();
     initRenderer().then(handle => {
         rendererHandle = handle;
         if(pendingState) renderGameState(pendingState);

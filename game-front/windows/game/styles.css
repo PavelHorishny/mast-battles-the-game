@@ -46,6 +46,11 @@ body {
             height: 36px;
         }
 
+.block-2 button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
         .block-3 {
             width: 260px;
             height: 400px;
