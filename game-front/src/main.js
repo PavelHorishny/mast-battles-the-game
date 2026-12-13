@@ -3,6 +3,8 @@ import {initWindRose} from '@/render/windrose';
 
 import { NetworkClient } from './core/NetworkClient.js';
 import {mockState} from "@/mock/mockState";
+import {setState} from "@/core/store";
+import {initInfoPanel} from "@/ui/infoPanel";
 
 // Строго определяем, в каком окне мы находимся
 const isMenuWindow = document.getElementById('start') !== null;
@@ -73,6 +75,7 @@ if (isMenuWindow) {
 let rendererHandle = null;
 let pendingState = null;
 if (isGameWindow) {
+    initInfoPanel();
     initRenderer().then(handle => {
         rendererHandle = handle;
         if(pendingState) renderGameState(pendingState);
@@ -96,6 +99,7 @@ if (isGameWindow) {
 // Функция рендера
 function renderGameState(state) {
     if (!state || !state.map || state.map.length === 0) return;
+    setState({game: state, selectedUnitId: null, showHelp: false});
     console.log(`Рендерим состояние: Y=${state.map.length}, X=${state.map[0].length}`);
     if(!rendererHandle){
         console.warn("renderer not ready");
