@@ -8,7 +8,7 @@ export function mockApplyMove(game,unitId,x,y,direction) {
             }
             return {
                 ...unit,
-                coordinated: {axisX:x,axisY: y},
+                coordinates: {axisX:x,axisY: y},
                 direction: direction
             };
         });
