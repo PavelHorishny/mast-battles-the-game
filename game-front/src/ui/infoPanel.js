@@ -111,7 +111,6 @@ export function initInfoPanel() {
         }
 
         if(found){
-            area.innerHTML = renderUnit(found.unit, found.owner, game);
             if(state.showHelp){
                 area.innerHTML = renderHelp(found.unit);
             }else {
