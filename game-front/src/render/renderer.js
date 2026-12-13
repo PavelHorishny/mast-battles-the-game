@@ -13,6 +13,7 @@ import {findUnit, isOwnShip} from "@/core/gameQueries";
 import {findPath} from "@/core/pathfinding";
 import {requestReachableTiles} from "@/core/gameApi";
 import {MoveMarker} from "@/render/MoveMarker";
+import {directionTo} from "@/core/direction";
 
 export async function initRenderer() {
 const app = new Application();
@@ -121,6 +122,14 @@ document.getElementById('Grid')?.addEventListener('click', () => {
             marker.show(state.moveTarget.x, state.moveTarget.y);
         } else {
             marker.hide();
+        }
+
+        unitRenderer.resetDirection();
+
+        if(state.moveTarget) {
+            const ship = findUnit(state.game, state.selectedUnitId).unit;
+            const angle = directionTo(ship.coordinates.axisX,ship.coordinates.axisY, state.moveTarget.x,state.moveTarget.y);
+            unitRenderer.previewDirection(state.selectedUnitId, angle);
         }
     });
 
