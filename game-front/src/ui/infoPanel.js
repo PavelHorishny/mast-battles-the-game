@@ -1,4 +1,5 @@
 import {getState, setState, subscribe} from "@/core/store";
+import {findUnit} from "@/core/gameQueries";
 
 const TYPE_NAMES = {
     THREE_DECKER_SHIP_OF_LINE: 'Трёхпалубный линейный корабль',
@@ -47,17 +48,6 @@ const WIND_NAMES = {
     breeze: 'бриз',
     storm: 'шторм'
 };
-
-function  findUnit(game, id) {
-    for (const owner of ['FIRST','SECOND','NEUTRAL']) {
-        const units = game.fleets[owner] ?? [];
-        const unit = units.find(u => u.id === id);
-        if (unit) {
-            return {unit,owner};
-        }
-    }
-    return null;
-}
 
 function renderDay(game) {
     return `
