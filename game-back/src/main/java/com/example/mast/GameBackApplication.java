@@ -1,4 +1,4 @@
-package com.example.game_back;
+package com.example.mast;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
