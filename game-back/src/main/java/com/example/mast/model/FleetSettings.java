@@ -1,8 +1,6 @@
-package org.example;
+package com.example.mast.model;
 
 import lombok.Getter;
-import org.example.game_elements.FortificationType;
-import org.example.game_elements.VesselType;
 
 @Getter
 public enum FleetSettings {

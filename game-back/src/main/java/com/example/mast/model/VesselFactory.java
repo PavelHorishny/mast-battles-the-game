@@ -1,4 +1,4 @@
-package org.example.game_elements;
+package com.example.mast.model;
 
 public class VesselFactory {
     public  static <T> Unit createVessel(T vesselType, boolean firstPlayer) {

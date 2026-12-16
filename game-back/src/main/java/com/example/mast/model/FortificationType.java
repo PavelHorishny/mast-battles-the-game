@@ -1,4 +1,4 @@
-package org.example.game_elements;
+package com.example.mast.model;
 
 import lombok.Getter;
 

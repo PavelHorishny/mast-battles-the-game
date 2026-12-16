@@ -1,4 +1,4 @@
-package org.example.map;
+package com.example.mast.model;
 
 public record Coordinates(int axisX, int axisY) {
     public Coordinates {

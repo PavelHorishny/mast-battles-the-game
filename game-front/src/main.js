@@ -62,7 +62,7 @@ if (isMenuWindow) {
         startBtn.disabled = true;
         startBtn.innerText = 'Generating...';
         // Отправляем команду в бэкенд (Engine.java)
-        client.send('GENERATE_MAP');
+        client.send(JSON.stringify({action:'NEW_GAME'}));
     });
 
     if (quitBtn) {

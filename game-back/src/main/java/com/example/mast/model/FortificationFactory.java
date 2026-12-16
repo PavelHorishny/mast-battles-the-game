@@ -1,4 +1,4 @@
-package org.example.game_elements;
+package com.example.mast.model;
 
 public class FortificationFactory {
     public static <T> Unit createFortification(T fortificationType, boolean firstPlayer) {
