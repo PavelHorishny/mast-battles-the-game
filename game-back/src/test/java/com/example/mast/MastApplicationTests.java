@@ -1,4 +1,4 @@
-package com.example.game_back;
+package com.example.mast;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
