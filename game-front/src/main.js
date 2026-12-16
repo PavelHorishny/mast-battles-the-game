@@ -34,11 +34,6 @@ if (isMenuWindow) {
             try {
                 const state = JSON.parse(data);
                 if (state && state.map) { // Если есть карта, значит пришло состояние игры
-                    state.map.forEach((row,y)=>{
-                        row.forEach((cell,x)=>{
-                            console.log(x,y,cell.surfaceType)
-                        })
-                    })
                     console.log('Состояние распарсено. Отправляем в Electron!');
                     window.api.startGameWithMap(state);
                 }
