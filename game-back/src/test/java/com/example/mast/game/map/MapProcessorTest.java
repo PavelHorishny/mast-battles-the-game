@@ -13,9 +13,23 @@ class MapProcessorTest {
 
     @Test
     void checkTypesOfCertainUnits(){
-        System.out.println(state.toString());
         mapProcessor.initStandardMap(state);
         assertEquals(SurfaceType.WATER, state.getMap()[0][0].getSurfaceType());
     }
 
+    @Test
+    void mapHasRowsByYAndColumnsByX() {
+        mapProcessor.initStandardMap(state);
+
+        assertEquals(32, state.getMap().length);      // строк = высота
+        assertEquals(34, state.getMap()[0].length);   // столбцов = ширина
+    }
+
+    @Test
+    void landFromMockIsPlacedAtXY() {
+        mapProcessor.initStandardMap(state);
+
+        // в MockedData есть Coordinates(0, 22): x = 0, y = 22
+        assertEquals(SurfaceType.LAND, state.getMap()[22][0].getSurfaceType());
+    }
 }

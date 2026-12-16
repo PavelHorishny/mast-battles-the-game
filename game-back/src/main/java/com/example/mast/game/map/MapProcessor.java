@@ -4,22 +4,27 @@ import com.example.mast.mock.MockedData;
 import com.example.mast.model.GameState;
 import com.example.mast.model.Surface;
 import com.example.mast.model.SurfaceType;
+import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
 
+@Service
 public class MapProcessor implements MapService{
+
+    private final int HEIGHT = 32;
+    private final int WIDTH = 34;
+
     @Override
     public void initStandardMap(GameState state) {
 
-        state.setMap(new Surface[34][32]);
-        for (int i = 0; i < state.getMap().length; i++) {
-            for (int j = 0; j < state.getMap()[i].length; j++) {
-                state.getMap()[i][j] = new Surface(SurfaceType.WATER);
-            }
+        state.setMap(new Surface[HEIGHT][WIDTH]);
+
+        for( Surface [] row : state.getMap()){
+            Arrays.setAll(row, x -> new Surface(SurfaceType.WATER));
         }
 
-        MockedData.LAND.forEach(coordinates -> {
-            state.getMap()[coordinates.axisX()][coordinates.axisY()].setSurfaceType(SurfaceType.LAND);
-        });
+        MockedData.LAND.forEach(coordinates ->
+            state.getMap()[coordinates.axisY()][coordinates.axisX()].setSurfaceType(SurfaceType.LAND)
+        );
     }
 }

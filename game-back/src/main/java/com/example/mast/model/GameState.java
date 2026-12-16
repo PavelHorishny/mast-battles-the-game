@@ -17,4 +17,5 @@ public class GameState {
     private int day;
     private int turn;
     private Player currentPlayer;
+    private Wind wind;
 }
