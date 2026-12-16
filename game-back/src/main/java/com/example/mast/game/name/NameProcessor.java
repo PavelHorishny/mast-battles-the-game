@@ -1,17 +1,17 @@
-package org.example.services.name;
+package com.example.mast.game.name;
 
-import org.example.game_elements.Fortification;
-import org.example.game_elements.Unit;
-import org.example.game_elements.Vessel;
-import org.example.mockedData.MockedData;
+import com.example.mast.mock.MockedData;
+import com.example.mast.model.Fortification;
+import com.example.mast.model.Unit;
+import com.example.mast.model.Vessel;
+import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
 
-public final class NameProcessor implements NameService {
-
-    private static volatile NameProcessor instance;
+@Service
+public class NameProcessor implements NameService {
 
     private final Stack<String> royalPortNames = new Stack<>();
     private final Stack <String> fortificationsNames = new Stack<>();
@@ -24,26 +24,10 @@ public final class NameProcessor implements NameService {
     private final Stack <String> steamFrigateNames = new Stack<>();
     private final Stack <String> navalBatteryNames = new Stack<>();
     private final Stack <String> galleysName = new Stack<>();
-    private final Stack <String> steamCorvetteNames = new Stack<>();
+    private final Stack<String> steamCorvetteNames = new Stack<>();
     private final Stack <String> monitorNames = new Stack<>();
     private final Stack <String> steamshipNames = new Stack<>();
 
-    private NameProcessor() {
-        // private constructor to prevent instantiation
-    }
-
-    public static NameProcessor getInstance() {
-        NameProcessor result = instance;
-        if (result != null) {
-            return result;
-        }
-        synchronized (NameProcessor.class) {
-            if (instance == null) {
-                instance = new NameProcessor();
-            }
-            return instance;
-        }
-    }
 
     @Override
     public void generateRandomListName() {
@@ -64,7 +48,7 @@ public final class NameProcessor implements NameService {
     }
 
     @Override
-    public void getName(Unit unit) {
+    public Unit getName(Unit unit) {
         switch (unit.getUnitType()) {
             case VESSEL -> {
                 Vessel vessel = (Vessel) unit;
@@ -82,6 +66,7 @@ public final class NameProcessor implements NameService {
                     case MONITOR -> vessel.setId(monitorNames.pop());
                     case STEAMSHIP -> vessel.setId(steamshipNames.pop());
                 }
+                //return vessel;
             }
             case FORTIFICATION -> {
                 Fortification fortification = (Fortification) unit;
@@ -89,9 +74,10 @@ public final class NameProcessor implements NameService {
                     case ROYAL_PORT -> fortification.setId(royalPortNames.pop());
                     case FIRST_LINE_FORT, SECOND_LINE_FORT -> fortification.setId(fortificationsNames.pop());
                 }
+                //return fortification;
             }
         }
-
+        return unit;
     }
 
     private Stack <String> randomizeNames(List<String> nameList) {

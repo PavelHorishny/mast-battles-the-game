@@ -10,7 +10,7 @@ public class Vessel implements Unit,Movable {
     private final VesselType vesselType;
     private String type;
     private String id;
-    private final boolean isFirstPlayer;
+    private final Player player;
     private int breeze_move_points;
     private int calm_move_points;
     private int storm_move_points;
@@ -18,10 +18,10 @@ public class Vessel implements Unit,Movable {
     private int fire_range;
     private int hit_points;
 
-    public <T> Vessel(T vesselType, boolean firstPlayer) {
+    public <T> Vessel(T vesselType, Player player) {
         this.unitType = UnitType.VESSEL;
         this.vesselType= (VesselType) vesselType;
-        this.isFirstPlayer = firstPlayer;
+        this.player = player;
         build();
     }
 

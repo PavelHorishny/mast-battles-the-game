@@ -10,7 +10,7 @@ public class Fortification implements Unit {
     private final UnitType unitType;
     private final FortificationType fortificationType;
     @Setter
-    private boolean firstPlayer;
+    private Player player;
     private String type;
     private String id;
     private int fire_range;
@@ -18,8 +18,8 @@ public class Fortification implements Unit {
     private int shots;
     private int movePoints;
 
-    public <T> Fortification(T fortificationType, boolean firstPlayer) {
-        this.firstPlayer = firstPlayer;
+    public <T> Fortification(T fortificationType, Player player) {
+        this.player = player;
         this.unitType = UnitType.FORTIFICATION;
         this.fortificationType = (FortificationType) fortificationType;
         build();
