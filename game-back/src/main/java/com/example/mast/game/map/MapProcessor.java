@@ -10,13 +10,16 @@ import java.util.Arrays;
 public class MapProcessor implements MapService{
     @Override
     public void initStandardMap(GameState state) {
-        Surface [] [] map = state.getMap();
-        map = new Surface[34][32];
-        Arrays.stream(map).forEach(el -> el = new Surface);
-       state.setMap(new Surface[34][32]);
-        System.out.println(state.getMap()[0][0].getSurfaceType());
-        Arrays.stream(state.getMap()).forEach(surfaces -> Arrays.stream(surfaces).forEach(el -> new Surface);
-        MockedData.LAND.forEach(coordinates -> state.getMap()[coordinates.axisX()][coordinates.axisY()].setSurfaceType(SurfaceType.LAND));
 
+        state.setMap(new Surface[34][32]);
+        for (int i = 0; i < state.getMap().length; i++) {
+            for (int j = 0; j < state.getMap()[i].length; j++) {
+                state.getMap()[i][j] = new Surface(SurfaceType.WATER);
+            }
+        }
+
+        MockedData.LAND.forEach(coordinates -> {
+            state.getMap()[coordinates.axisX()][coordinates.axisY()].setSurfaceType(SurfaceType.LAND);
+        });
     }
 }

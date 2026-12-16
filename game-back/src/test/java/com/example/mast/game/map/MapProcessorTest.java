@@ -13,7 +13,7 @@ class MapProcessorTest {
 
     @Test
     void checkTypesOfCertainUnits(){
-
+        System.out.println(state.toString());
         mapProcessor.initStandardMap(state);
         assertEquals(SurfaceType.WATER, state.getMap()[0][0].getSurfaceType());
     }
