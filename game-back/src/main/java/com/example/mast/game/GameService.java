@@ -1,15 +1,27 @@
 package com.example.mast.game;
 
+import com.example.mast.game.map.MapService;
 import com.example.mast.model.GameState;
+import com.example.mast.model.Player;
+import com.example.mast.model.Wind;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
+@RequiredArgsConstructor
 public class GameService {
 
-    private final GameState state = new GameState();
+    private final MapService mapService;
+
+    private GameState state;
 
     public GameState newGame(){
+        state = new GameState();
+        mapService.initStandardMap(state);
+        state.setDay(1);
+        state.setTurn(1);
+        state.setCurrentPlayer(Player.FIRST);
+        state.setWind(new Wind("W", "breeze"));
         return state;
     }
 }
-
