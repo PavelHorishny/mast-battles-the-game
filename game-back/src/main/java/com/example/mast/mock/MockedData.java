@@ -1,6 +1,6 @@
-package org.example.mockedData;
+package com.example.mast.mock;
 
-import org.example.map.Coordinates;
+import com.example.mast.model.Coordinates;
 
 import java.util.ArrayList;
 import java.util.List;

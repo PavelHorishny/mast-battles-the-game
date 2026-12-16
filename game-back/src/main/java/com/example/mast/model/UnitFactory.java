@@ -1,4 +1,4 @@
-package org.example.game_elements;
+package com.example.mast.model;
 
 public abstract class UnitFactory {
     public static <T> Unit create(boolean firstPlayer, T unitType) {

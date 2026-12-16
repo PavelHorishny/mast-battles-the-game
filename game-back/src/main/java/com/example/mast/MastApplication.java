@@ -1,13 +1,13 @@
-package com.example.game_back;
+package com.example.mast;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class GameBackApplication {
+public class MastApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(GameBackApplication.class, args);
+		SpringApplication.run(MastApplication.class, args);
 	}
 
 }
