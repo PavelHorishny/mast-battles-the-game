@@ -10,4 +10,5 @@ public interface Unit {
     UnitType getUnitType();
     void setId(String id);
     String getId();
+    void setPosition(Coordinates coordinates);
 }

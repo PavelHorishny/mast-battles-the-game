@@ -1,13 +1,12 @@
 package com.example.mast.game.unit;
 
 import com.example.mast.game.name.NameService;
+import com.example.mast.mock.MockedData;
 import com.example.mast.model.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 
 @Service
 @RequiredArgsConstructor
@@ -30,6 +29,7 @@ public class UnitProcessor implements UnitService {
     @Override
     public void createFleets(FleetSettings settings, GameState state) {
         Arrays.stream(Player.values()).forEach(player -> state.getFleet().put(player,create(player,settings)));
+        setFortPositions(state.getFleet());
     }
 
     private List<Unit> create(Player player, FleetSettings settings){
@@ -39,5 +39,21 @@ public class UnitProcessor implements UnitService {
             Arrays.stream(settings.getVessels()).forEach(vesselType -> units.add(nameService.getName(UnitFactory.create(player,vesselType))));
         }
         return units;
+    }
+
+    private void setFortPositions(Map<Player,List<Unit>> fleet) {
+        Stack<Coordinates> c = new Stack<>();
+        fleet.forEach((player, units) -> {
+            switch (player){
+                case FIRST -> {
+                    c.addAll(MockedData.FIRST_PLAYER_FORT_POSITIONS);
+                    units.stream().filter(unit -> unit instanceof Fortification).map(unit -> (Fortification) unit).forEach(fortification -> fortification.setPosition(c.pop()));
+                }
+                case SECOND -> {
+                    c.addAll(MockedData.SECOND_PLAYER_FORT_POSITIONS);
+                    units.stream().filter(unit -> unit instanceof Fortification).map(unit -> (Fortification) unit).forEach(fortification -> fortification.setPosition(c.pop()));
+                }
+            }
+        });
     }
 }

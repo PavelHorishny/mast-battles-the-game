@@ -17,6 +17,7 @@ public class Fortification implements Unit {
     private int hit_points;
     private int shots;
     private int movePoints;
+    private Coordinates coordinates;
 
     public <T> Fortification(T fortificationType, Player player) {
         this.player = player;
@@ -62,5 +63,10 @@ public class Fortification implements Unit {
     @Override
     public void setId(String id) {
         this.id = id;
+    }
+
+    @Override
+    public void setPosition(Coordinates coordinates) {
+        this.coordinates = coordinates;
     }
 }

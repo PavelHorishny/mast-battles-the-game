@@ -17,6 +17,7 @@ public class Vessel implements Unit,Movable {
     private int shots;
     private int fire_range;
     private int hit_points;
+    private Coordinates coordinates;
 
     public <T> Vessel(T vesselType, Player player) {
         this.unitType = UnitType.VESSEL;
@@ -65,6 +66,11 @@ public class Vessel implements Unit,Movable {
     @Override
     public void setId(String id) {
         this.id = id;
+    }
+
+    @Override
+    public void setPosition(Coordinates coordinates) {
+        this.coordinates = coordinates;
     }
 
     @Override
