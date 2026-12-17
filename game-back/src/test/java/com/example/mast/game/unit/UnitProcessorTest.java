@@ -3,20 +3,21 @@ package com.example.mast.game.unit;
 import com.example.mast.game.name.NameService;
 import com.example.mast.model.FleetSettings;
 import com.example.mast.model.GameState;
-import lombok.RequiredArgsConstructor;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
 
 
-
+@SpringBootTest
 class UnitProcessorTest {
 
-    @Autowired
     private final UnitService unitService;
-    @Autowired
+
     private final NameService nameService;
     private GameState state = new GameState();
 
+    @Autowired
     UnitProcessorTest(UnitService unitService, NameService nameService) {
         this.unitService = unitService;
         this.nameService = nameService;
