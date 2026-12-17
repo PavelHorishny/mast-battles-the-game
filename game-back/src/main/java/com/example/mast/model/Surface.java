@@ -9,7 +9,6 @@ import lombok.ToString;
 @ToString
 public class Surface {
     private SurfaceType surfaceType;
-    private Unit unit;
 
     public Surface(SurfaceType surfaceType){
         this.surfaceType = surfaceType;
