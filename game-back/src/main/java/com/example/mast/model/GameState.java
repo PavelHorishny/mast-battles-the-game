@@ -13,7 +13,7 @@ import java.util.Map;
 @ToString
 public class GameState {
     private Surface [] [] map;
-    private Map <Player , List<Unit>> fleet = new EnumMap<>(Player.class);
+    private Map <Player , List<Unit>> fleets = new EnumMap<>(Player.class);
     private int day;
     private int turn;
     private Player currentPlayer;
