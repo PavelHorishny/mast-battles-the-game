@@ -49,7 +49,6 @@ public class NameProcessor implements NameService {
 
     @Override
     public Unit getName(Unit unit) {
-        generateRandomListName();
         switch (unit.getUnitType()) {
             case VESSEL -> {
                 Vessel vessel = (Vessel) unit;

@@ -53,7 +53,7 @@ public class Vessel implements Unit,Movable {
 
     @Override
     public void build() {
-        this.type = vesselType.getType();
+        this.type = vesselType.name();
         this.hit_points = vesselType.getHit_points();
         this.shots = vesselType.getShots();
         this.fire_range = vesselType.getFire_range();

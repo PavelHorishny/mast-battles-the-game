@@ -33,6 +33,7 @@ public class UnitProcessor implements UnitService {
     }
 
     private List<Unit> create(Player player, FleetSettings settings){
+        nameService.generateRandomListName();
         List <Unit> units = new ArrayList<>();
         if(player != Player.NEUTRAL){
             Arrays.stream(settings.getFortifications()).forEach(fortificationType -> units.add(nameService.getName(UnitFactory.create(player,fortificationType))));
