@@ -53,7 +53,7 @@ public class Fortification implements Unit {
 
     @Override
     public void build() {
-        this.type = fortificationType.getType();
+        this.type = fortificationType.name();
         this.hit_points = fortificationType.getHit_points();
         this.shots = fortificationType.getShots();
         this.fire_range = fortificationType.getFire_range();

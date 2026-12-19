@@ -28,11 +28,12 @@ public class UnitProcessor implements UnitService {
 
     @Override
     public void createFleets(FleetSettings settings, GameState state) {
-        Arrays.stream(Player.values()).forEach(player -> state.getFleet().put(player,create(player,settings)));
-        setFortPositions(state.getFleet());
+        Arrays.stream(Player.values()).forEach(player -> state.getFleets().put(player,create(player,settings)));
+        setFortPositions(state.getFleets());
     }
 
     private List<Unit> create(Player player, FleetSettings settings){
+        nameService.generateRandomListName();
         List <Unit> units = new ArrayList<>();
         if(player != Player.NEUTRAL){
             Arrays.stream(settings.getFortifications()).forEach(fortificationType -> units.add(nameService.getName(UnitFactory.create(player,fortificationType))));

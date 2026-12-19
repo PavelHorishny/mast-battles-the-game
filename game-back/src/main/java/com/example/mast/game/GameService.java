@@ -1,6 +1,8 @@
 package com.example.mast.game;
 
 import com.example.mast.game.map.MapService;
+import com.example.mast.game.unit.UnitService;
+import com.example.mast.model.FleetSettings;
 import com.example.mast.model.GameState;
 import com.example.mast.model.Player;
 import com.example.mast.model.Wind;
@@ -12,6 +14,7 @@ import org.springframework.stereotype.Service;
 public class GameService {
 
     private final MapService mapService;
+    private final UnitService unitService;
 
     private GameState state;
 
@@ -21,6 +24,7 @@ public class GameService {
         state.setDay(1);
         state.setTurn(1);
         state.setCurrentPlayer(Player.FIRST);
+        unitService.createFleets(FleetSettings.STANDARD_FLEET,state);
         state.setWind(new Wind("W", "breeze"));
         return state;
     }
