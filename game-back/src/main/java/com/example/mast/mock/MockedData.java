@@ -4,6 +4,7 @@ import com.example.mast.model.Coordinates;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Stack;
 
 public class MockedData {
     public static final ArrayList<Coordinates> FIRST_PLAYER_FORT_POSITIONS = new ArrayList<>() {
