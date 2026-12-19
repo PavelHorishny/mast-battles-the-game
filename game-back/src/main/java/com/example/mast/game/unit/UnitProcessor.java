@@ -46,14 +46,41 @@ public class UnitProcessor implements UnitService {
         Stack<Coordinates> c = new Stack<>();
         fleet.forEach((player, units) -> {
             switch (player){
-                case FIRST -> {
-                    c.addAll(MockedData.FIRST_PLAYER_FORT_POSITIONS);
-                    units.stream().filter(unit -> unit instanceof Fortification).map(unit -> (Fortification) unit).forEach(fortification -> fortification.setPosition(c.pop()));
-                }
-                case SECOND -> {
-                    c.addAll(MockedData.SECOND_PLAYER_FORT_POSITIONS);
-                    units.stream().filter(unit -> unit instanceof Fortification).map(unit -> (Fortification) unit).forEach(fortification -> fortification.setPosition(c.pop()));
-                }
+                case FIRST -> //c.addAll(MockedData.FIRST_PLAYER_FORT_POSITIONS);
+                        units.stream().filter(unit -> unit instanceof Fortification).map(unit -> (Fortification) unit).forEach(fortification -> {
+                            switch (fortification.getFortificationType()){
+                                case ROYAL_PORT -> {
+                                    c.addAll(MockedData.FIRST_PLAYER_FORT_POSITIONS.get(FortificationType.ROYAL_PORT));
+                                    fortification.setPosition(c.pop());
+                                }
+                                case FIRST_LINE_FORT -> {
+                                    c.addAll(MockedData.FIRST_PLAYER_FORT_POSITIONS.get(FortificationType.FIRST_LINE_FORT));
+                                    fortification.setPosition(c.pop());
+                                }
+                                case SECOND_LINE_FORT -> {
+                                    c.addAll(MockedData.FIRST_PLAYER_FORT_POSITIONS.get(FortificationType.SECOND_LINE_FORT));
+                                    fortification.setPosition(c.pop());
+                                }
+                            }
+
+                        });
+                case SECOND -> //c.addAll(MockedData.SECOND_PLAYER_FORT_POSITIONS);
+                        units.stream().filter(unit -> unit instanceof Fortification).map(unit -> (Fortification) unit).forEach(fortification -> {
+                            switch (fortification.getFortificationType()){
+                                case ROYAL_PORT -> {
+                                    c.addAll(MockedData.SECOND_PLAYER_FORT_POSITIONS.get(FortificationType.ROYAL_PORT));
+                                    fortification.setPosition(c.pop());
+                                }
+                                case FIRST_LINE_FORT -> {
+                                    c.addAll(MockedData.SECOND_PLAYER_FORT_POSITIONS.get(FortificationType.FIRST_LINE_FORT));
+                                    fortification.setPosition(c.pop());
+                                }
+                                case SECOND_LINE_FORT -> {
+                                    c.addAll(MockedData.SECOND_PLAYER_FORT_POSITIONS.get(FortificationType.SECOND_LINE_FORT));
+                                    fortification.setPosition(c.pop());
+                                }
+                            }
+                        });
             }
         });
     }
