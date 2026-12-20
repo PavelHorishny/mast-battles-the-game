@@ -43,43 +43,18 @@ public class UnitProcessor implements UnitService {
     }
 
     private void setFortPositions(Map<Player,List<Unit>> fleet) {
-        Stack<Coordinates> c = new Stack<>();
+        Map<Player, Map<FortificationType, Stack<Coordinates>>> positions = new HashMap<>(MockedData.STANDARD_FORT_POSITIONS);
+
         fleet.forEach((player, units) -> {
             switch (player){
-                case FIRST -> //c.addAll(MockedData.FIRST_PLAYER_FORT_POSITIONS);
+                case FIRST, SECOND ->
                         units.stream().filter(unit -> unit instanceof Fortification).map(unit -> (Fortification) unit).forEach(fortification -> {
                             switch (fortification.getFortificationType()){
-                                case ROYAL_PORT -> {
-                                    c.addAll(MockedData.FIRST_PLAYER_FORT_POSITIONS.get(FortificationType.ROYAL_PORT));
-                                    fortification.setPosition(c.pop());
-                                }
-                                case FIRST_LINE_FORT -> {
-                                    c.addAll(MockedData.FIRST_PLAYER_FORT_POSITIONS.get(FortificationType.FIRST_LINE_FORT));
-                                    fortification.setPosition(c.pop());
-                                }
-                                case SECOND_LINE_FORT -> {
-                                    c.addAll(MockedData.FIRST_PLAYER_FORT_POSITIONS.get(FortificationType.SECOND_LINE_FORT));
-                                    fortification.setPosition(c.pop());
-                                }
+                                case ROYAL_PORT -> fortification.setPosition(positions.get(player).get(FortificationType.ROYAL_PORT).pop());
+                                case FIRST_LINE_FORT -> fortification.setPosition(positions.get(player).get(FortificationType.FIRST_LINE_FORT).pop());
+                                case SECOND_LINE_FORT -> fortification.setPosition(positions.get(player).get(FortificationType.SECOND_LINE_FORT).pop());
                             }
 
-                        });
-                case SECOND -> //c.addAll(MockedData.SECOND_PLAYER_FORT_POSITIONS);
-                        units.stream().filter(unit -> unit instanceof Fortification).map(unit -> (Fortification) unit).forEach(fortification -> {
-                            switch (fortification.getFortificationType()){
-                                case ROYAL_PORT -> {
-                                    c.addAll(MockedData.SECOND_PLAYER_FORT_POSITIONS.get(FortificationType.ROYAL_PORT));
-                                    fortification.setPosition(c.pop());
-                                }
-                                case FIRST_LINE_FORT -> {
-                                    c.addAll(MockedData.SECOND_PLAYER_FORT_POSITIONS.get(FortificationType.FIRST_LINE_FORT));
-                                    fortification.setPosition(c.pop());
-                                }
-                                case SECOND_LINE_FORT -> {
-                                    c.addAll(MockedData.SECOND_PLAYER_FORT_POSITIONS.get(FortificationType.SECOND_LINE_FORT));
-                                    fortification.setPosition(c.pop());
-                                }
-                            }
                         });
             }
         });
