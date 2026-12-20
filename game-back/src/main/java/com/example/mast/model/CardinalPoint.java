@@ -25,8 +25,4 @@ public enum CardinalPoint {
         this.axisX = axisX;
         this.axisY = axisY;
     }
-
-    public static final CardinalPoint[] cardinalPoints = new CardinalPoint[]{
-            NORTH,SOUTH,WEST,EAST,NORTH_WEST,NORTH_EAST,SOUTH_WEST,SOUTH_EAST
-    };
 }
