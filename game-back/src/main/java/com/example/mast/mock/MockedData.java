@@ -2,48 +2,39 @@ package com.example.mast.mock;
 
 import com.example.mast.model.Coordinates;
 import com.example.mast.model.FortificationType;
+import com.example.mast.model.Player;
 
 import java.util.*;
 
 public class MockedData {
-/*    public static final ArrayList<Coordinates> _FIRST_PLAYER_FORT_POSITIONS = new ArrayList<>() {
+
+    public static final Map<Player,Map<FortificationType,Stack<Coordinates>>> STANDARD_FORT_POSITIONS = new HashMap<>(){
         {
-            add(new Coordinates(0,26));
-            add(new Coordinates(4,7));
-            add(new Coordinates(5,21));
-            add(new Coordinates(7,23));
-            add(new Coordinates(8,15));
-            add(new Coordinates(10,28));
-            add(new Coordinates(11,5));
-        }
-    };*/
-    public static final Map<FortificationType,List<Coordinates>> FIRST_PLAYER_FORT_POSITIONS = new HashMap<>() {
-        {
-            put(FortificationType.ROYAL_PORT,List.of(new Coordinates(0,26)));
-            put(FortificationType.SECOND_LINE_FORT,List.of(new Coordinates(4,7),new Coordinates(5,21),new Coordinates(7,23)));
-            put(FortificationType.FIRST_LINE_FORT,List.of(new Coordinates(8,15),new Coordinates(10,28),new Coordinates(11,5)));
+            put(Player.FIRST,new HashMap<>(){{
+                    put(FortificationType.ROYAL_PORT,new Stack<>(){{
+                        addAll(List.of(new Coordinates(0,26)));
+                    }});
+                    put(FortificationType.SECOND_LINE_FORT,new Stack<>(){{
+                        addAll(List.of(new Coordinates(4,7),new Coordinates(5,21),new Coordinates(7,23)));
+                    }});
+                    put(FortificationType.FIRST_LINE_FORT,new Stack<>(){{
+                        addAll(List.of(new Coordinates(8,15),new Coordinates(10,28),new Coordinates(11,5)));
+                    }});
+                }});
+
+            put(Player.SECOND, new HashMap<>(){{
+                put(FortificationType.ROYAL_PORT,new Stack<>(){{
+                    addAll(List.of(new Coordinates(33,7)));
+                }});
+                put(FortificationType.SECOND_LINE_FORT,new Stack<>(){{
+                    addAll(List.of(new Coordinates(32,12),new Coordinates(30,19),new Coordinates(27,6)));
+                }});
+                put(FortificationType.FIRST_LINE_FORT,new Stack<>(){{
+                    addAll(List.of(new Coordinates(24,16),new Coordinates(23,25),new Coordinates(22,3)));
+                }});
+            }});
         }
     };
-
-    public static final Map<FortificationType,List<Coordinates>> SECOND_PLAYER_FORT_POSITIONS = new HashMap<>() {
-        {
-            put(FortificationType.ROYAL_PORT,List.of(new Coordinates(33,7)));
-            put(FortificationType.SECOND_LINE_FORT,List.of(new Coordinates(32,12),new Coordinates(30,19),new Coordinates(27,6)));
-            put(FortificationType.FIRST_LINE_FORT,List.of(new Coordinates(24,16),new Coordinates(23,25),new Coordinates(22,3)));
-        }
-    };
-
-/*    public static final ArrayList<Coordinates> _SECOND_PLAYER_FORT_POSITIONS = new ArrayList<>() {
-        {
-            add(new Coordinates(33,7));
-            add(new Coordinates(32,12));
-            add(new Coordinates(30,19));
-            add(new Coordinates(27,6));
-            add(new Coordinates(24,16));
-            add(new Coordinates(23,25));
-            add(new Coordinates(22,3));
-        }
-    };*/
 
     /**
      * List of names for fortifications
