@@ -31,19 +31,33 @@ public class NameProcessor implements NameService {
 
     @Override
     public void generateRandomListName() {
+        royalPortNames.clear();
         royalPortNames.addAll(randomizeNames(MockedData.ROYAL_PORTS_NAME));
+        fortificationsNames.clear();
         fortificationsNames.addAll(randomizeNames(MockedData.FORTIFICATIONS_NAMES));
+        bigBattleshipsNames.clear();
         bigBattleshipsNames.addAll(randomizeNames(MockedData.THREE_DECKER_SHIP_OF_LINE_NAMES));
+        smallBattleshipsNames.clear();
         smallBattleshipsNames.addAll(randomizeNames(MockedData.TWO_DECKER_SHIPS_OF_THE_LINE_NAMES));
+        frigatesNames.clear();
         frigatesNames.addAll(randomizeNames(MockedData.FRIGATE_NAMES));
+        tendersNames.clear();
         tendersNames.addAll(randomizeNames(MockedData.TENDER_NAMES));
+        brigNames.clear();
         brigNames.addAll(randomizeNames(MockedData.BRIG_NAMES));
+        galleonsNames.clear();
         galleonsNames.addAll(randomizeNames(MockedData.GALLEON_NAMES));
+        steamFrigateNames.clear();
         steamFrigateNames.addAll(randomizeNames(MockedData.STEAM_FRIGATE_NAMES));
+        navalBatteryNames.clear();
         navalBatteryNames.addAll(randomizeNames(MockedData.NAVAL_BATTERY_NAMES));
+        galleysName.clear();
         galleysName.addAll(randomizeNames(MockedData.GALLEY_NAMES));
+        steamCorvetteNames.clear();
         steamCorvetteNames.addAll(randomizeNames(MockedData.STEAM_CORVETTE_NAMES));
+        monitorNames.clear();
         monitorNames.addAll(randomizeNames(MockedData.MONITOR_NAMES));
+        steamshipNames.clear();
         steamshipNames.addAll(randomizeNames(MockedData.STEAMSHIP_NAMES));
     }
 
