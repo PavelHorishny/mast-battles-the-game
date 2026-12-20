@@ -8,33 +8,16 @@ import java.util.*;
 
 public class MockedData {
 
-    public static final Map<Player,Map<FortificationType,Stack<Coordinates>>> STANDARD_FORT_POSITIONS = new HashMap<>(){
-        {
-            put(Player.FIRST,new HashMap<>(){{
-                    put(FortificationType.ROYAL_PORT,new Stack<>(){{
-                        addAll(List.of(new Coordinates(0,26)));
-                    }});
-                    put(FortificationType.SECOND_LINE_FORT,new Stack<>(){{
-                        addAll(List.of(new Coordinates(4,7),new Coordinates(5,21),new Coordinates(7,23)));
-                    }});
-                    put(FortificationType.FIRST_LINE_FORT,new Stack<>(){{
-                        addAll(List.of(new Coordinates(8,15),new Coordinates(10,28),new Coordinates(11,5)));
-                    }});
-                }});
-
-            put(Player.SECOND, new HashMap<>(){{
-                put(FortificationType.ROYAL_PORT,new Stack<>(){{
-                    addAll(List.of(new Coordinates(33,7)));
-                }});
-                put(FortificationType.SECOND_LINE_FORT,new Stack<>(){{
-                    addAll(List.of(new Coordinates(32,12),new Coordinates(30,19),new Coordinates(27,6)));
-                }});
-                put(FortificationType.FIRST_LINE_FORT,new Stack<>(){{
-                    addAll(List.of(new Coordinates(24,16),new Coordinates(23,25),new Coordinates(22,3)));
-                }});
-            }});
-        }
-    };
+    public static final Map<Player,Map<FortificationType,List<Coordinates>>> STANDARD_FORT_POSITIONS = Map.of(
+            Player.FIRST, Map.of(
+                    FortificationType.ROYAL_PORT, List.of(new Coordinates(0,26)),
+                    FortificationType.SECOND_LINE_FORT, List.of(new Coordinates(4,7),new Coordinates(5,21),new Coordinates(7,23)),
+                    FortificationType.FIRST_LINE_FORT, List.of(new Coordinates(8,15),new Coordinates(10,28),new Coordinates(11,5))),
+            Player.SECOND,Map.of(
+                    FortificationType.ROYAL_PORT,List.of(new Coordinates(33,7)),
+                    FortificationType.SECOND_LINE_FORT, List.of(new Coordinates(32,12),new Coordinates(30,19),new Coordinates(27,6)),
+                    FortificationType.FIRST_LINE_FORT, List.of(new Coordinates(24,16),new Coordinates(23,25),new Coordinates(22,3))
+            ));
 
     /**
      * List of names for fortifications
@@ -66,7 +49,7 @@ public class MockedData {
     }};
 
     /**
-     * List of three decker ship of the lines names*/
+     * List of three-decker ship of the lines names*/
 
     public static final List<String> THREE_DECKER_SHIP_OF_LINE_NAMES = new ArrayList<>(){{
         add("HMS Britannia");
