@@ -36,12 +36,11 @@ public class MapProcessor implements MapService{
 
     private void findPort(Fortification fortification, Surface[][] map) {
         List<Coordinates> coordinatesList = new ArrayList<>();
-        Arrays.stream(CardinalPoint.cardinalPoints).forEach(cardinalPoint -> {
-            Coordinates coordinates;
+        Arrays.stream(CardinalPoint.values()).forEach(cardinalPoint -> {
             int x = fortification.getCoordinates().axisX()+cardinalPoint.getAxisX();
             int y = fortification.getCoordinates().axisY()+cardinalPoint.getAxisY();
             if(isValidCoordinate(x,y)) {
-                coordinates = new Coordinates(x, y);
+                Coordinates coordinates = new Coordinates(x, y);
 
                 if (isWater(coordinates, map)) {
                     setPort(coordinates, map);

@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -31,6 +32,41 @@ public class UnitProcessor implements UnitService {
         nameService.generateRandomListName();
         Arrays.stream(Player.values()).forEach(player -> state.getFleets().put(player,create(player,settings)));
         setFortPositions(state.getFleets());
+    }
+
+    @Override
+    public void setVessels(GameState state) {
+        //Stack<Vessel> vessels = new Stack<>();
+        state.getFleets().forEach((player, units) -> {
+            List <Vessel> vessels;
+           vessels = units.stream().filter(Vessel.class::isInstance).map(Vessel.class::cast).collect(Collectors.toList());
+           units.stream().filter(Fortification.class::isInstance).map(Fortification.class::cast).forEach(fortification -> {
+               switch (fortification.getFortificationType()){
+                   case FIRST_LINE_FORT -> {
+                       for(int i = 0; i<4; i++ ){
+                           int rnd = (int) (Math.random()*vessels.size());
+                           Vessel v = vessels.get(rnd);
+                           v.setPosition(fortification.getPort().get(i));
+                           vessels.remove(rnd);
+                       }
+                   }
+                   case SECOND_LINE_FORT -> {
+                       if(fortification.getPort().size()>5){
+                           int rnd = (int) (Math.random()*vessels.size());
+                           Vessel v = vessels.get(rnd);
+                           v.setPosition(fortification.getPort().getLast());
+                           vessels.remove(rnd);
+                       }
+                       for(int i = 0; i<5; i++ ){
+                           int rnd = (int) (Math.random()*vessels.size());
+                           Vessel v = vessels.get(rnd);
+                           v.setPosition(fortification.getPort().get(i));
+                           vessels.remove(rnd);
+                       }
+                   }
+               }
+           });
+        });
     }
 
     private List<Unit> create(Player player, FleetSettings settings){
