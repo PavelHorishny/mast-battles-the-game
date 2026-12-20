@@ -49,6 +49,7 @@ public enum FleetSettings {
     private final FortificationType [] fortifications;
     private final VesselType [] vessels;
 
+
     FleetSettings(FortificationType[] fortifications, VesselType[] vessels) {
         this.fortifications = fortifications;
         this.vessels = vessels;

@@ -1,12 +1,12 @@
 package com.example.mast.model;
 
 public abstract class UnitFactory {
-    public static <T> Unit create(boolean firstPlayer, T unitType) {
+    public static <T> Unit create(Player player, T unitType) {
 
         if(unitType instanceof VesselType){
-            return VesselFactory.createVessel(unitType, firstPlayer);
+            return VesselFactory.createVessel(unitType, player);
         }else {
-            return FortificationFactory.createFortification(unitType, firstPlayer);
+            return FortificationFactory.createFortification(unitType, player);
         }
 
     }

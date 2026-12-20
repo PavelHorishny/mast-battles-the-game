@@ -32,4 +32,13 @@ class MapProcessorTest {
         // в MockedData есть Coordinates(0, 22): x = 0, y = 22
         assertEquals(SurfaceType.LAND, state.getMap()[22][0].getSurfaceType());
     }
+
+    @Test
+    void checkValidBehavior(){
+        assertTrue(mapProcessor.isValidCoordinate(0,12));
+        assertFalse(mapProcessor.isValidCoordinate(-1,12));
+        assertFalse(mapProcessor.isValidCoordinate(-1,37));
+        assertFalse(mapProcessor.isValidCoordinate(2,37));
+        assertTrue(mapProcessor.isValidCoordinate(2,23));
+    }
 }

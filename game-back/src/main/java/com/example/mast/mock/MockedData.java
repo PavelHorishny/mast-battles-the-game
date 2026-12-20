@@ -1,40 +1,29 @@
 package com.example.mast.mock;
 
 import com.example.mast.model.Coordinates;
+import com.example.mast.model.FortificationType;
+import com.example.mast.model.Player;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public class MockedData {
-    public static final ArrayList<Coordinates> FIRST_PLAYER_FORT_POSITIONS = new ArrayList<>() {
-        {
-            add(new Coordinates(0,26));
-            add(new Coordinates(4,7));
-            add(new Coordinates(5,21));
-            add(new Coordinates(7,23));
-            add(new Coordinates(8,15));
-            add(new Coordinates(10,28));
-            add(new Coordinates(11,5));
-        }
-    };
 
-    public static final ArrayList<Coordinates> SECOND_PLAYER_FORT_POSITIONS = new ArrayList<>() {
-        {
-            add(new Coordinates(33,7));
-            add(new Coordinates(32,12));
-            add(new Coordinates(30,19));
-            add(new Coordinates(27,6));
-            add(new Coordinates(24,16));
-            add(new Coordinates(23,25));
-            add(new Coordinates(22,3));
-        }
-    };
+    public static final Map<Player,Map<FortificationType,List<Coordinates>>> STANDARD_FORT_POSITIONS = Map.of(
+            Player.FIRST, Map.of(
+                    FortificationType.ROYAL_PORT, List.of(new Coordinates(0,26)),
+                    FortificationType.SECOND_LINE_FORT, List.of(new Coordinates(4,7),new Coordinates(5,21),new Coordinates(7,23)),
+                    FortificationType.FIRST_LINE_FORT, List.of(new Coordinates(8,15),new Coordinates(10,28),new Coordinates(11,5))),
+            Player.SECOND,Map.of(
+                    FortificationType.ROYAL_PORT,List.of(new Coordinates(33,7)),
+                    FortificationType.SECOND_LINE_FORT, List.of(new Coordinates(32,12),new Coordinates(30,19),new Coordinates(27,6)),
+                    FortificationType.FIRST_LINE_FORT, List.of(new Coordinates(24,16),new Coordinates(23,25),new Coordinates(22,3))
+            ));
 
     /**
      * List of names for fortifications
      * */
 
-    public static final List<String> FORTIFICATIONS_NAMES = new ArrayList<String>(){{
+    public static final List<String> FORTIFICATIONS_NAMES = new ArrayList<>(){{
         add("Fort Alexander");
         add("Fort Constantin");
         add("Fort Denison");
@@ -60,7 +49,7 @@ public class MockedData {
     }};
 
     /**
-     * List of three decker ship of the lines names*/
+     * List of three-decker ship of the lines names*/
 
     public static final List<String> THREE_DECKER_SHIP_OF_LINE_NAMES = new ArrayList<>(){{
         add("HMS Britannia");
@@ -221,13 +210,13 @@ public class MockedData {
             add(new Coordinates(2, 8));
             add(new Coordinates(2, 31));
             add(new Coordinates(3, 0));
-            add(new Coordinates(3, 6));
+            //add(new Coordinates(3, 6));
             add(new Coordinates(3, 7));
             add(new Coordinates(3, 8));
             add(new Coordinates(3, 9));
             add(new Coordinates(4, 0));
             add(new Coordinates(4, 7));
-            add(new Coordinates(4, 8));
+            //add(new Coordinates(4, 8));
             add(new Coordinates(4, 22));
             add(new Coordinates(4, 23));
             add(new Coordinates(4, 24));
@@ -238,7 +227,7 @@ public class MockedData {
             add(new Coordinates(5, 31));
             add(new Coordinates(6, 12));
             add(new Coordinates(6, 13));
-            add(new Coordinates(6, 21));
+            //add(new Coordinates(6, 21));
             add(new Coordinates(6, 22));
             add(new Coordinates(6, 23));
             add(new Coordinates(6, 24));
@@ -249,7 +238,7 @@ public class MockedData {
             add(new Coordinates(7, 14));
             add(new Coordinates(7, 15));
             add(new Coordinates(7, 23));
-            add(new Coordinates(7, 24));
+            //add(new Coordinates(7, 24));
             add(new Coordinates(7, 29));
             add(new Coordinates(7, 30));
             add(new Coordinates(7, 31));
@@ -388,19 +377,19 @@ public class MockedData {
             add(new Coordinates(27, 28));
             add(new Coordinates(27, 29));
             add(new Coordinates(28, 4));
-            add(new Coordinates(28, 5));
+            //add(new Coordinates(28, 5));
             add(new Coordinates(28, 14));
             add(new Coordinates(28, 28));
             add(new Coordinates(28, 29));
             add(new Coordinates(30, 19));
             add(new Coordinates(30, 20));
-            add(new Coordinates(31, 18));
+            //add(new Coordinates(31, 18));
             add(new Coordinates(31, 19));
             add(new Coordinates(31, 20));
             add(new Coordinates(31, 21));
             add(new Coordinates(31, 22));
             add(new Coordinates(32, 12));
-            add(new Coordinates(32, 13));
+            //add(new Coordinates(32, 13));
             add(new Coordinates(32, 20));
             add(new Coordinates(32, 21));
             add(new Coordinates(32, 22));

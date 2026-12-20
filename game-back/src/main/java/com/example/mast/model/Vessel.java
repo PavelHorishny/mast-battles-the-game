@@ -10,18 +10,19 @@ public class Vessel implements Unit,Movable {
     private final VesselType vesselType;
     private String type;
     private String id;
-    private final boolean isFirstPlayer;
+    private final Player player;
     private int breeze_move_points;
     private int calm_move_points;
     private int storm_move_points;
     private int shots;
     private int fire_range;
     private int hit_points;
+    private Coordinates coordinates;
 
-    public <T> Vessel(T vesselType, boolean firstPlayer) {
+    public <T> Vessel(T vesselType, Player player) {
         this.unitType = UnitType.VESSEL;
         this.vesselType= (VesselType) vesselType;
-        this.isFirstPlayer = firstPlayer;
+        this.player = player;
         build();
     }
 
@@ -52,7 +53,7 @@ public class Vessel implements Unit,Movable {
 
     @Override
     public void build() {
-        this.type = vesselType.getType();
+        this.type = vesselType.name();
         this.hit_points = vesselType.getHit_points();
         this.shots = vesselType.getShots();
         this.fire_range = vesselType.getFire_range();
@@ -65,6 +66,11 @@ public class Vessel implements Unit,Movable {
     @Override
     public void setId(String id) {
         this.id = id;
+    }
+
+    @Override
+    public void setPosition(Coordinates coordinates) {
+        this.coordinates = coordinates;
     }
 
     @Override
