@@ -28,12 +28,13 @@ public class UnitProcessor implements UnitService {
 
     @Override
     public void createFleets(FleetSettings settings, GameState state) {
+        nameService.generateRandomListName();
         Arrays.stream(Player.values()).forEach(player -> state.getFleets().put(player,create(player,settings)));
         setFortPositions(state.getFleets());
     }
 
     private List<Unit> create(Player player, FleetSettings settings){
-        nameService.generateRandomListName();
+        //nameService.generateRandomListName();
         List <Unit> units = new ArrayList<>();
         if(player != Player.NEUTRAL){
             Arrays.stream(settings.getFortifications()).forEach(fortificationType -> units.add(nameService.getName(UnitFactory.create(player,fortificationType))));
@@ -42,21 +43,23 @@ public class UnitProcessor implements UnitService {
         return units;
     }
 
-    private void setFortPositions(Map<Player,List<Unit>> fleet) {
-        Map<Player, Map<FortificationType, Stack<Coordinates>>> positions = new HashMap<>(MockedData.STANDARD_FORT_POSITIONS);
+    private void setFortPositions(Map<Player,List<Unit>> fleets) {
 
-        fleet.forEach((player, units) -> {
-            switch (player){
-                case FIRST, SECOND ->
-                        units.stream().filter(unit -> unit instanceof Fortification).map(unit -> (Fortification) unit).forEach(fortification -> {
-                            switch (fortification.getFortificationType()){
-                                case ROYAL_PORT -> fortification.setPosition(positions.get(player).get(FortificationType.ROYAL_PORT).pop());
-                                case FIRST_LINE_FORT -> fortification.setPosition(positions.get(player).get(FortificationType.FIRST_LINE_FORT).pop());
-                                case SECOND_LINE_FORT -> fortification.setPosition(positions.get(player).get(FortificationType.SECOND_LINE_FORT).pop());
-                            }
-
-                        });
+        fleets.forEach(((player, units) -> {
+            if(player == Player.NEUTRAL) {
+                return;
             }
-        });
+            Map<FortificationType,Stack<Coordinates>> free = new EnumMap<>(FortificationType.class);
+            MockedData.STANDARD_FORT_POSITIONS.get(player).forEach((type,list)->{
+                Stack<Coordinates> stack = new Stack<>();
+                stack.addAll(list);
+                free.put(type,stack);
+            });
+
+            units.stream()
+                    .filter(Fortification.class::isInstance)
+                    .map(Fortification.class::cast)
+                    .forEach(fortification -> fortification.setPosition(free.get(fortification.getFortificationType()).pop()));
+        }));
     }
 }
