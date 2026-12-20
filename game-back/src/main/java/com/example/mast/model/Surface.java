@@ -13,17 +13,9 @@ public class Surface {
     }
 
     public void setSurfaceType(SurfaceType surfaceType) {
-        if(this.surfaceType!=null){
-            if(surfaceType.equals(SurfaceType.PORT)){
-                switch (this.surfaceType){
-                    case LAND -> throw new SurfaceException("Land cant be port");
-                    case WATER -> this.surfaceType = surfaceType;
-                }
-            }else {
-                this.surfaceType = surfaceType;
-            }
-        }else{
-            this.surfaceType = surfaceType;
+        if(surfaceType == SurfaceType.PORT && this.surfaceType == SurfaceType.LAND) {
+            throw new SurfaceException("Land can't be port");
         }
+        this.surfaceType = surfaceType;
     }
 }
