@@ -4,7 +4,8 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
-import java.util.Set;
+import java.util.List;
+
 
 @ToString
 @Getter
@@ -21,7 +22,7 @@ public class Fortification implements Unit {
     private int movePoints;
     private Coordinates coordinates;
     @Setter
-    private Set<Coordinates> port;
+    private List <Coordinates> port;
 
     public <T> Fortification(T fortificationType, Player player) {
         this.player = player;

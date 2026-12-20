@@ -25,6 +25,7 @@ public class GameService {
         state.setTurn(1);
         state.setCurrentPlayer(Player.FIRST);
         unitService.createFleets(FleetSettings.STANDARD_FLEET,state);
+        mapService.setPorts(state);
         state.setWind(new Wind("W", "breeze"));
         return state;
     }
