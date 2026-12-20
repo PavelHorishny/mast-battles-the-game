@@ -39,7 +39,7 @@ public class UnitProcessor implements UnitService {
         //Stack<Vessel> vessels = new Stack<>();
         state.getFleets().forEach((player, units) -> {
             List <Vessel> vessels;
-           vessels = units.stream().filter(Vessel.class::isInstance).map(Vessel.class::cast).collect(Collectors.toList());
+           vessels = units.stream().filter(Vessel.class::isInstance).map(Vessel.class::cast).collect(Collectors.toCollection(ArrayList::new));
            units.stream().filter(Fortification.class::isInstance).map(Fortification.class::cast).forEach(fortification -> {
                switch (fortification.getFortificationType()){
                    case FIRST_LINE_FORT -> {
