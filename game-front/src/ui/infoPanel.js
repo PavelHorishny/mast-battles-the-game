@@ -69,6 +69,7 @@ function renderUnit(unit, owner, game) {
 
     return `
         <div class="info-title">${TYPE_NAMES[unit.type] ?? unit.type}</div>
+        <div class="info-title">${unit.id}</div>
         <div class="info-row">${OWNER_NAMES[owner]}</div>
         <div class="info-row">Прочность: ${unit.hit_points}</div>
         <div class="info-row">Выстрелов за ход: ${unit.shots}</div>
