@@ -14,6 +14,7 @@ import java.util.Map;
 public class GameState {
     private Surface [] [] map;
     private Map <Player , List<Unit>> fleets = new EnumMap<>(Player.class);
+    private List<Coordinates> reachable;
     private int day;
     private int turn;
     private Player currentPlayer;

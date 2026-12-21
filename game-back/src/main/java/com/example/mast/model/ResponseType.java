@@ -2,7 +2,7 @@ package com.example.mast.model;
 
 public enum ResponseType {
     GAME_STATE,
-    SELECT_UNIT,
+    UNIT_OPTIONS,
     MOVE_RESULT,
     SHOT_RESULT,
     TURN_STARTED,

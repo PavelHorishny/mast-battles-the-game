@@ -1,6 +1,7 @@
 package com.example.mast.model;
 
-public record Coordinates(int axisX, int axisY) {
+public record
+Coordinates(int axisX, int axisY) {
     public Coordinates {
         if (axisX < 0 || axisY < 0) {
             throw new IllegalArgumentException("Coordinates cannot be negative");
