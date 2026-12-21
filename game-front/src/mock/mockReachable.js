@@ -30,7 +30,8 @@ export function mockReachableTiles(game, unitId) {
 
             if (y < 0 || y >= game.map.length || x < 0 || x >= game.map[0].length) continue; // за краем карты
             if (distance[key] !== undefined) continue;                  // уже были здесь
-            if (game.map[y][x].surfaceType !== 'WATER') continue;       // суша
+            const surface = game.map[y][x].surfaceType;           // суша
+            if(surface !== 'WATER' && surface !== 'PORT') continue;     // суша
             if (occupied.has(key)) continue;                            // занято юнитом
 
             distance[key] = currentDistance + 1;
