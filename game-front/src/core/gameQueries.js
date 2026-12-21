@@ -12,3 +12,16 @@ export function  findUnit(game, id) {
 export function isShip(unit){
     return unit.breeze_move_points !== undefined;
 }
+
+export function getMovePoints(unit, wind){
+    return unit[wind.strength + '_move_points'] ?? 0;
+}
+
+export function isOwnShip(game, unitId) {
+    if(!game || !unitId) return false;
+
+    const found = findUnit(game, unitId);
+    if(!found) return false;
+
+    return found.owner === game.currentPlayer && isShip(found.unit);
+}

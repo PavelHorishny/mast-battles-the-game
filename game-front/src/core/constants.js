@@ -1,4 +1,3 @@
-import {Unit} from "@/core/Unit";
 
 export const LAND = [
     { x: 0, y: 22 }, { x: 0, y: 21 }, { x: 0, y: 23 }, { x: 0, y: 24 },
@@ -103,19 +102,4 @@ export const LAND = [
     { x: 33, y: 11 }, { x: 33, y: 12 }, { x: 33, y: 13 },
     { x: 33, y: 14 }, { x: 33, y: 15 },
     { x: 33, y: 22 }, { x: 33, y: 23 }
-];
-
-export const testAnchor = new Unit({
-    id: 'testAnchor',
-    player:true,
-    type: 'anchor',
-    x:11,
-    y:15,
-    direction:0
-})
-
-export const ROUTE = [
-    {x:10, y:16},
-    {x:11, y:16},
-    {x:12, y:16}
 ];

@@ -1,15 +1,7 @@
-import {findUnit, isShip} from "@/core/gameQueries";
+import {isOwnShip} from "@/core/gameQueries";
 import {getState, setState, subscribe} from "@/core/store";
 import {randomWind} from "@/mock/mockWind";
 
-function isOwnShipSelected(state) {
-    if (!state.game || !state.selectedUnitId) return false;
-
-    const found = findUnit(state.game, state.selectedUnitId);
-    if (!found) return false;
-
-    return found.owner === state.game.currentPlayer && isShip(found.unit);
-}
 
 function endTurn() {
     const game = getState().game;
@@ -28,7 +20,10 @@ function endTurn() {
     setState({
         game: { ...game, turn: game.turn + 1, currentPlayer: nextPlayer, day: day, wind: wind },
         selectedUnitId: null,
-        showHelp: false
+        showHelp: false,
+        reachableTiles: [],
+        moveTarget: null,
+        movePath: []
     });
 }
 
@@ -49,10 +44,10 @@ export function initCommandPanel() {
 
     // Включаем и выключаем корабельные кнопки
     function render(state) {
-        const enabled = isOwnShipSelected(state);
+        const enabled = isOwnShip(state.game, state.selectedUnitId);
         repairBtn.disabled = !enabled;
         anchorBtn.disabled = !enabled;
-        endBtn.disabled = !state.game;   // пока игры нет, ход закончить нельзя
+        endBtn.disabled = !state.game || state.isMoving;   // пока игры нет, ход закончить нельзя
     }
 
     render(getState());
