@@ -11,13 +11,10 @@ import java.util.List;
 @Service
 public class MapProcessor implements MapService{
 
-    private final int HEIGHT = 32;
-    private final int WIDTH = 34;
-
     @Override
     public void initStandardMap(GameState state) {
 
-        state.setMap(new Surface[HEIGHT][WIDTH]);
+        state.setMap(new Surface[state.getMAP_HEIGHT()][state.getMAP_WIDTH()]);
 
         for( Surface [] row : state.getMap()){
             Arrays.setAll(row, x -> new Surface(SurfaceType.WATER));
@@ -31,19 +28,19 @@ public class MapProcessor implements MapService{
     @Override
     public void setPorts(GameState state) {
         state.getFleets().forEach(((player, units) -> units.stream().filter(Fortification.class::isInstance)
-                .map(Fortification.class::cast).forEach(fortification -> findPort(fortification,state.getMap()))));
+                .map(Fortification.class::cast).forEach(fortification -> findPort(fortification,state))));
     }
 
-    private void findPort(Fortification fortification, Surface[][] map) {
+    private void findPort(Fortification fortification, GameState state) {
         List<Coordinates> coordinatesList = new ArrayList<>();
         Arrays.stream(CardinalPoint.values()).forEach(cardinalPoint -> {
             int x = fortification.getCoordinates().axisX()+cardinalPoint.getAxisX();
             int y = fortification.getCoordinates().axisY()+cardinalPoint.getAxisY();
-            if(isValidCoordinate(x,y)) {
+            if(isValidCoordinate(x,y,state)) {
                 Coordinates coordinates = new Coordinates(x, y);
 
-                if (isWater(coordinates, map)) {
-                    setPort(coordinates, map);
+                if (isWater(coordinates, state.getMap())) {
+                    setPort(coordinates, state.getMap());
                     coordinatesList.add(coordinates);
                 }
             }
@@ -59,7 +56,7 @@ public class MapProcessor implements MapService{
         return map[coordinates.axisY()][coordinates.axisX()].getSurfaceType() == SurfaceType.WATER;
     }
 
-    boolean isValidCoordinate(int axisX, int axisY){
-        return axisX >= 0 && axisX < WIDTH && axisY >= 0 && axisY < HEIGHT;
+    boolean isValidCoordinate(int axisX, int axisY,GameState state){
+        return axisX >= 0 && axisX < state.getMAP_WIDTH() && axisY >= 0 && axisY < state.getMAP_HEIGHT();
     }
 }

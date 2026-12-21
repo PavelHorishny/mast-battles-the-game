@@ -2,10 +2,7 @@ package com.example.mast.game;
 
 import com.example.mast.game.map.MapService;
 import com.example.mast.game.unit.UnitService;
-import com.example.mast.model.FleetSettings;
-import com.example.mast.model.GameState;
-import com.example.mast.model.Player;
-import com.example.mast.model.Wind;
+import com.example.mast.model.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -20,6 +17,9 @@ public class GameService {
 
     public GameState newGame(){
         state = new GameState();
+        Settings settings = new Settings(FleetSettings.STANDARD_FLEET,new MapSettings(34,32)); //should move settings to newGame argument and take it from front
+        state.setMAP_HEIGHT(settings.mapSettings().height());
+        state.setMAP_WIDTH(settings.mapSettings().width());
         mapService.initStandardMap(state);
         state.setDay(1);
         state.setTurn(1);

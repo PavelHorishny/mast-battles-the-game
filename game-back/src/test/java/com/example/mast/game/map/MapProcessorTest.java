@@ -13,6 +13,8 @@ class MapProcessorTest {
 
     @Test
     void checkTypesOfCertainUnits(){
+        state.setMAP_WIDTH(34);
+        state.setMAP_HEIGHT(32);
         mapProcessor.initStandardMap(state);
         assertEquals(SurfaceType.WATER, state.getMap()[0][0].getSurfaceType());
     }
@@ -35,10 +37,10 @@ class MapProcessorTest {
 
     @Test
     void checkValidBehavior(){
-        assertTrue(mapProcessor.isValidCoordinate(0,12));
-        assertFalse(mapProcessor.isValidCoordinate(-1,12));
-        assertFalse(mapProcessor.isValidCoordinate(-1,37));
-        assertFalse(mapProcessor.isValidCoordinate(2,37));
-        assertTrue(mapProcessor.isValidCoordinate(2,23));
+        assertTrue(mapProcessor.isValidCoordinate(0,12,state));
+        assertFalse(mapProcessor.isValidCoordinate(-1,12,state));
+        assertFalse(mapProcessor.isValidCoordinate(-1,37,state));
+        assertFalse(mapProcessor.isValidCoordinate(2,37,state));
+        assertTrue(mapProcessor.isValidCoordinate(2,23,state));
     }
 }
