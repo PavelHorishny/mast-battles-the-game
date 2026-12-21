@@ -26,7 +26,7 @@ public class UnitProcessor implements UnitService {
         System.out.println(firstFleet.size());
         System.out.println("Setting up all units with the provided settings.");*/
     }
-
+    //TODO split methods on smaller and logically divided remove global "setUpALL.." avoid injections of other services
     @Override
     public void createFleets(FleetSettings settings, GameState state) {
         nameService.generateRandomListName();
