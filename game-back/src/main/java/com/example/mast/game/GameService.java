@@ -18,8 +18,8 @@ public class GameService {
     public GameState newGame(){
         state = new GameState();
         Settings settings = new Settings(FleetSettings.STANDARD_FLEET,new MapSettings(34,32)); //should move settings to newGame argument and take it from front
-        state.setMAP_HEIGHT(settings.mapSettings().height());
-        state.setMAP_WIDTH(settings.mapSettings().width());
+        state.setMapHeight(settings.mapSettings().height());
+        state.setMapWidth(settings.mapSettings().width());
         mapService.initStandardMap(state);
         state.setDay(1);
         state.setTurn(1);

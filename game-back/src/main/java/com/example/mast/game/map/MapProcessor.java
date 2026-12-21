@@ -14,7 +14,7 @@ public class MapProcessor implements MapService{
     @Override
     public void initStandardMap(GameState state) {
 
-        state.setMap(new Surface[state.getMAP_HEIGHT()][state.getMAP_WIDTH()]);
+        state.setMap(new Surface[state.getMapHeight()][state.getMapWidth()]);
 
         for( Surface [] row : state.getMap()){
             Arrays.setAll(row, x -> new Surface(SurfaceType.WATER));
@@ -57,6 +57,6 @@ public class MapProcessor implements MapService{
     }
 
     boolean isValidCoordinate(int axisX, int axisY,GameState state){
-        return axisX >= 0 && axisX < state.getMAP_WIDTH() && axisY >= 0 && axisY < state.getMAP_HEIGHT();
+        return axisX >= 0 && axisX < state.getMapWidth() && axisY >= 0 && axisY < state.getMapHeight();
     }
 }

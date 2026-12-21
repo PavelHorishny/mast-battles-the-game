@@ -14,8 +14,8 @@ class MapProcessorTest {
 
     @BeforeEach
     void setUp() {
-        state.setMAP_WIDTH(34);
-        state.setMAP_HEIGHT(32);
+        state.setMapWidth(34);
+        state.setMapHeight(32);
     }
 
     @Test
