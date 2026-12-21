@@ -12,6 +12,8 @@ import java.util.Map;
 @Setter
 @ToString
 public class GameState {
+    private int MAP_HEIGHT;
+    private int MAP_WIDTH;
     private Surface [] [] map;
     private Map <Player , List<Unit>> fleets = new EnumMap<>(Player.class);
     private List<Coordinates> reachable;
